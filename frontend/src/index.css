@@ -1,0 +1,215 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-gray-950 text-gray-100 font-sans antialiased;
+    min-height: 100vh;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-gray-900;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-gray-700 rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-gray-500;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl
+           bg-brand-600 hover:bg-brand-500 text-white font-semibold
+           transition-all duration-200 transform hover:scale-105 active:scale-95
+           shadow-lg shadow-brand-600/30 hover:shadow-brand-500/40 disabled:opacity-50
+           disabled:cursor-not-allowed disabled:transform-none disabled:shadow-none;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl
+           bg-gray-800 hover:bg-gray-700 text-gray-200 font-semibold
+           border border-gray-700 hover:border-gray-600
+           transition-all duration-200 transform hover:scale-105 active:scale-95;
+  }
+
+  .card {
+    @apply bg-gray-900 border border-gray-800 rounded-2xl p-6
+           shadow-xl shadow-black/50;
+  }
+
+  .card-glow {
+    @apply bg-gray-900 border border-gray-800 rounded-2xl p-6
+           shadow-xl shadow-black/50 hover:border-brand-700
+           transition-all duration-300;
+  }
+
+  .input-field {
+    @apply w-full bg-gray-900 border border-gray-700 rounded-xl
+           px-4 py-3 text-gray-100 placeholder-gray-500
+           focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent
+           transition-all duration-200;
+  }
+
+  .badge {
+    @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-sm font-medium;
+  }
+
+  .badge-running {
+    @apply badge bg-amber-500/20 text-amber-400 border border-amber-500/30;
+  }
+
+  .badge-done {
+    @apply badge bg-emerald-500/20 text-emerald-400 border border-emerald-500/30;
+  }
+
+  .badge-failed {
+    @apply badge bg-red-500/20 text-red-400 border border-red-500/30;
+  }
+
+  .badge-pending {
+    @apply badge bg-gray-500/20 text-gray-400 border border-gray-500/30;
+  }
+
+  .step-icon {
+    @apply w-8 h-8 rounded-full flex items-center justify-center text-sm flex-shrink-0;
+  }
+
+  .prose-dark {
+    @apply text-gray-200;
+  }
+
+  .prose-dark h1 {
+    @apply text-3xl font-bold text-white mb-6 mt-10 first:mt-0 border-b border-gray-800 pb-4;
+  }
+
+  .prose-dark h2 {
+    @apply text-2xl font-bold text-white mb-4 mt-10;
+  }
+
+  .prose-dark h3 {
+    @apply text-xl font-semibold text-gray-100 mb-3 mt-8;
+  }
+
+  .prose-dark h4 {
+    @apply text-lg font-semibold text-gray-200 mb-2 mt-6;
+  }
+
+  .prose-dark p {
+    @apply text-gray-300 leading-relaxed mb-5;
+  }
+
+  .prose-dark ul {
+    @apply list-disc list-outside ml-6 mb-5 space-y-2;
+  }
+
+  .prose-dark ol {
+    @apply list-decimal list-outside ml-6 mb-5 space-y-2;
+  }
+
+  .prose-dark li {
+    @apply text-gray-300 leading-relaxed;
+  }
+
+  .prose-dark blockquote {
+    @apply border-l-4 border-brand-500 pl-5 italic text-gray-400 my-6 bg-brand-500/5 py-2 pr-4 rounded-r-lg;
+  }
+
+  .prose-dark code {
+    @apply bg-gray-800 text-brand-300 px-1.5 py-0.5 rounded text-sm font-mono;
+  }
+
+  .prose-dark pre {
+    @apply bg-gray-800 rounded-xl p-5 mb-5 overflow-x-auto border border-gray-700;
+  }
+
+  .prose-dark pre code {
+    @apply bg-transparent text-gray-200 p-0;
+  }
+
+  .prose-dark strong {
+    @apply text-white font-semibold;
+  }
+
+  .prose-dark a {
+    @apply text-brand-400 hover:text-brand-300 underline decoration-brand-600;
+  }
+
+  .prose-dark hr {
+    @apply border-gray-800 my-8;
+  }
+
+  .prose-dark table {
+    @apply w-full border-collapse mb-6;
+  }
+
+  .prose-dark th {
+    @apply text-left text-gray-300 font-semibold px-4 py-3 bg-gray-800 border border-gray-700;
+  }
+
+  .prose-dark td {
+    @apply text-gray-300 px-4 py-3 border border-gray-800;
+  }
+
+  .prose-dark tr:nth-child(even) td {
+    @apply bg-gray-900/50;
+  }
+}
+
+/* Glowing effects */
+.glow-blue {
+  box-shadow: 0 0 30px rgba(37, 99, 235, 0.3), 0 0 60px rgba(37, 99, 235, 0.1);
+}
+
+.glow-emerald {
+  box-shadow: 0 0 20px rgba(16, 185, 129, 0.2);
+}
+
+.glow-amber {
+  box-shadow: 0 0 20px rgba(245, 158, 11, 0.2);
+}
+
+/* Noise texture overlay */
+.bg-noise {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.05'/%3E%3C/svg%3E");
+}
+
+/* Terminal pulse animation */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.cursor-blink {
+  animation: blink 1s step-end infinite;
+}
+
+/* Progress bar animation */
+@keyframes progressPulse {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.progress-animated {
+  background: linear-gradient(90deg, #2563eb, #7c3aed, #2563eb);
+  background-size: 200% 200%;
+  animation: progressPulse 2s ease infinite;
+}
